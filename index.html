@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXALT CONSULTING WORK STATION</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D5CDE',
+                        'primary-dark': '#4B4BC8',
+                        accent: '#10B981',
+                        warning: '#F59E0B',
+                        danger: '#EF4444'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .financial-card { transition: transform 0.2s; }
+        .financial-card:hover { transform: translateY(-2px); }
+        .file-drop-zone { transition: all 0.3s ease; }
+        .file-drop-zone.dragover { background-color: #f0f0ff; border-color: #5D5CDE; }
+        .dark .file-drop-zone.dragover { background-color: #2a2a3a; }
+        .notebook-editor { min-height: 400px; resize: vertical; }
+        .task-item { transition: all 0.3s ease; }
+        .task-item.completed { opacity: 0.6; }
+        .data-table { max-height: 400px; overflow: auto; }
+        .chart-container { position: relative; height: 300px; }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+    <!-- Dark mode detection -->
+    <script>
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+    </script>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="fixed inset-0 bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center z-50">
+        <div class="max-w-md w-full mx-4">
+            <div class="bg-white dark:bg-gray-800 shadow-2xl rounded-2xl p-8 border border-gray-200 dark:border-gray-700">
+                <div class="text-center mb-8">
+                    <div class="w-20 h-20 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                        <i class="fas fa-chart-line text-white text-3xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-900 dark:text-white">EXALT CONSULTING</h1>
+                    <h2 class="text-lg font-semibold text-primary">WORK STATION</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mt-2">Integrated Financial Management & Data Analysis Platform</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-500 mt-1">Owner: Erasmus Gwidza, MSc</p>
+                </div>
+                
+                <form id="loginForm">
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            <i class="fas fa-lock mr-2"></i>Access Password
+                        </label>
+                        <input 
+                            type="password" 
+                            id="passwordInput"
+                            class="w-full px-4 py-3 text-base border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                            placeholder="Enter your secure password"
+                            required
+                        >
+                    </div>
+                    
+                    <button 
+                        type="submit"
+                        class="w-full bg-gradient-to-r from-primary to-primary-dark hover:from-primary-dark hover:to-primary text-white py-3 px-4 rounded-lg font-medium transition-all duration-200 shadow-lg"
+                    >
+                        <i class="fas fa-unlock mr-2"></i>
+                        ACCESS WORKSTATION
+                    </button>
+                </form>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                        Authorized Personnel Only • Integrated Business Management System
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="hidden">
+        <!-- Header -->
+        <header class="bg-white dark:bg-gray-800 shadow-lg border-b border-gray-200 dark:border-gray-700">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary to-primary-dark rounded-lg flex items-center justify-center mr-3 shadow-md">
+                            <i class="fas fa-chart-line text-white"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-gray-900 dark:text-white">EXALT CONSULTING WORKSTATION</h1>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Integrated Financial Management & Data Analysis Platform</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="text-right">
+                            <p class="text-sm font-medium text-gray-900 dark:text-white">Erasmus Gwidza, MSc</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Financial Analyst & Consultant</p>
+                        </div>
+                        <button 
+                            onclick="logout()"
+                            class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
+                            title="Logout"
+                        >
+                            <i class="fas fa-sign-out-alt text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-gray-100 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex space-x-0 overflow-x-auto">
+                    <button onclick="switchTab('dashboard')" id="dashboard-tab" class="tab-button flex items-center px-4 py-3 font-medium border-b-2 border-primary text-primary whitespace-nowrap">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </button>
+                    <button onclick="switchTab('financial')" id="financial-tab" class="tab-button flex items-center px-4 py-3 font-medium border-b-2 border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 whitespace-nowrap">
+                        <i class="fas fa-coins mr-2"></i>Financial
+                    </button>
+                    <button onclick="switchTab('excel')" id="excel-tab" class="tab-button flex items-center px-4 py-3 font-medium border-b-2 border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 whitespace-nowrap">
+                        <i class="fas fa-file-excel mr-2"></i>Excel Analysis
+                    </button>
+                    <button onclick="switchTab('documents')" id="documents-tab" class="tab-button flex items-center px-4 py-3 font-medium border-b-2 border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 whitespace-nowrap">
+                        <i class="fas fa-folder mr-2"></i>Documents
+                    </button>
+                    <button onclick="switchTab('notebook')" id="notebook-tab" class="tab-button flex items-center px-4 py-3 font-medium border-b-2 border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 whitespace-nowrap">
+                        <i class="fas fa-book mr-2"></i>Notebook
+                    </button>
+                    <button onclick="switchTab('tasks')" id="tasks-tab" class="tab-button flex items-center px-4 py-3 font-medium border-b-2 border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 whitespace-nowrap">
+                        <i class="fas fa-tasks mr-2"></i>Tasks & To-Do
+                    </button>
+                    <button onclick="switchTab('reports')" id="reports-tab" class="tab-button flex items-center px-4 py-3 font-medium border-b-2 border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 whitespace-nowrap">
+                        <i class="fas fa-chart-bar mr-2"></i>Reports
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <!-- Dashboard Tab -->
+            <div id="dashboard-content" class="tab-content active">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Financial Dashboard</h2>
+                    <p class="text-gray-600 dark:text-gray-400">Overview of your consulting business performance</p>
+                </div>
+
+                <!-- Financial Overview Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="financial-card bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Total Revenue</p>
+                                <p class="text-2xl font-bold text-accent" id="totalRevenue">$0.00</p>
+                            </div>
+                            <div class="w-12 h-12 bg-accent bg-opacity-10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-dollar-sign text-accent text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="financial-card bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">This Month</p>
+                                <p class="text-2xl font-bold text-primary" id="monthlyRevenue">$0.00</p>
+                            </div>
+                            <div class="w-12 h-12 bg-primary bg-opacity-10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-calendar-alt text-primary text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="financial-card bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Excel Datasets</p>
+                                <p class="text-2xl font-bold text-warning" id="excelDatasets">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-warning bg-opacity-10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-file-excel text-warning text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="financial-card bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Pending Tasks</p>
+                                <p class="text-2xl font-bold text-danger" id="pendingTasks">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-danger bg-opacity-10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-exclamation-triangle text-danger text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Quick Add Transaction</h3>
+                        <form id="quickTransactionForm" class="space-y-3">
+                            <input type="number" id="quickAmount" placeholder="Amount" step="0.01" class="w-full px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                            <input type="text" id="quickDescription" placeholder="Description" class="w-full px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                            <select id="quickType" class="w-full px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
+                            </select>
+                            <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white py-2 px-4 rounded-md">Add Transaction</button>
+                        </form>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Excel Import</h3>
+                        <div class="text-center">
+                            <i class="fas fa-file-excel text-4xl text-green-500 mb-3"></i>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Import financial data from Excel</p>
+                            <button onclick="switchTab('excel')" class="bg-accent hover:bg-green-600 text-white py-2 px-4 rounded-md text-sm">
+                                <i class="fas fa-upload mr-2"></i>Import Excel Data
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Recent Activities</h3>
+                        <div id="dashboardActivities" class="space-y-2">
+                            <p class="text-gray-500 dark:text-gray-400 text-center py-4 text-sm">No recent activities</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Revenue Trend</h3>
+                        <canvas id="dashboardRevenueChart" width="400" height="200"></canvas>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Expense Distribution</h3>
+                        <canvas id="dashboardExpenseChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financial Tab -->
+            <div id="financial-content" class="tab-content">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Financial Management</h2>
+                    <p class="text-gray-600 dark:text-gray-400">Track your consulting revenue and expenses</p>
+                </div>
+
+                <!-- Add Transaction Form -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6 mb-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Add New Transaction</h3>
+                    <form id="transactionForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Type</label>
+                            <select id="transactionType" class="w-full px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Amount ($)</label>
+                            <input type="number" id="transactionAmount" step="0.01" min="0" class="w-full px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Category</label>
+                            <input type="text" id="transactionCategory" placeholder="e.g., Consulting Fee, Office Supplies" class="w-full px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Description</label>
+                            <input type="text" id="transactionDescription" placeholder="Description of the transaction" class="w-full px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div class="flex items-end">
+                            <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white font-medium py-2 px-4 rounded-md transition-colors duration-200">
+                                <i class="fas fa-plus mr-2"></i>Add Transaction
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Import from Excel Button -->
+                <div class="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-lg p-4 mb-6 border border-green-200 dark:border-green-700">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="font-medium text-gray-900 dark:text-white">Import from Excel</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Import transactions directly from your Excel files</p>
+                        </div>
+                        <button onclick="importFromExcel()" class="bg-accent hover:bg-green-600 text-white px-4 py-2 rounded-md">
+                            <i class="fas fa-file-import mr-2"></i>Import Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Transactions List -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Transaction History</h3>
+                        <div class="flex space-x-2">
+                            <button onclick="filterTransactions('all')" class="transaction-filter-btn active px-3 py-1 rounded text-sm font-medium bg-primary text-white" data-filter="all">All</button>
+                            <button onclick="filterTransactions('income')" class="transaction-filter-btn px-3 py-1 rounded text-sm font-medium bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300" data-filter="income">Income</button>
+                            <button onclick="filterTransactions('expense')" class="transaction-filter-btn px-3 py-1 rounded text-sm font-medium bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300" data-filter="expense">Expenses</button>
+                        </div>
+                    </div>
+                    <div id="transactionsList" class="space-y-3">
+                        <p class="text-gray-500 dark:text-gray-400 text-center py-4">No transactions yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Excel Analysis Tab -->
+            <div id="excel-content" class="tab-content">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Excel Data Analysis</h2>
+                    <p class="text-gray-600 dark:text-gray-400">Upload and analyze Excel files, import financial data</p>
+                </div>
+
+                <!-- Excel Upload Section -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6 mb-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Upload Excel File</h3>
+                    <div 
+                        id="excelDropZone"
+                        class="file-drop-zone border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 text-center hover:border-primary transition-colors duration-200"
+                    >
+                        <i class="fas fa-file-excel text-6xl text-green-500 mb-4"></i>
+                        <h4 class="text-lg font-medium text-gray-900 dark:text-white mb-2">Drop Excel file here or click to browse</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Supports .xlsx, .xls files</p>
+                        <input 
+                            type="file" 
+                            id="excelInput" 
+                            class="hidden" 
+                            accept=".xlsx,.xls"
+                        >
+                        <button 
+                            onclick="document.getElementById('excelInput').click()"
+                            class="bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-lg font-medium transition-colors duration-200"
+                        >
+                            <i class="fas fa-folder-open mr-2"></i>Select Excel File
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Excel Data Management -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <!-- Sheet Selector -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Data Overview</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Select Sheet:</label>
+                                <select id="sheetSelector" class="w-full px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary">
+                                    <option value="">No data loaded</option>
+                                </select>
+                            </div>
+                            <div id="excelFileInfo" class="hidden">
+                                <h4 class="font-medium text-gray-900 dark:text-white mb-2">File Information</h4>
+                                <div id="excelFileDetails" class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <!-- File details will be inserted here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Import Controls -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Import to Financial System</h3>
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Amount Column:</label>
+                                    <select id="importAmountColumn" class="w-full px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary">
+                                        <option value="">Select column</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Type Column:</label>
+                                    <select id="importTypeColumn" class="w-full px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary">
+                                        <option value="">Select column</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Description Column:</label>
+                                <select id="importDescriptionColumn" class="w-full px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary">
+                                    <option value="">Select column</option>
+                                </select>
+                            </div>
+                            <button onclick="importExcelToFinancial()" class="w-full bg-accent hover:bg-green-600 text-white py-2 px-4 rounded-md">
+                                <i class="fas fa-database mr-2"></i>Import to Financial System
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Table -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6 mb-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Data Preview</h3>
+                        <div class="flex space-x-2">
+                            <button onclick="analyzeExcelData()" class="bg-primary hover:bg-primary-dark text-white px-3 py-1 rounded text-sm">
+                                <i class="fas fa-chart-bar mr-1"></i>Analyze
+                            </button>
+                            <button onclick="exportExcelData('csv')" class="bg-accent hover:bg-green-600 text-white px-3 py-1 rounded text-sm">
+                                <i class="fas fa-file-csv mr-1"></i>Export CSV
+                            </button>
+                        </div>
+                    </div>
+                    <div id="excelDataTable" class="data-table border border-gray-200 dark:border-gray-600 rounded">
+                        <p class="text-gray-500 dark:text-gray-400 text-center py-8">No Excel data loaded. Please upload a file first.</p>
+                    </div>
+                </div>
+
+                <!-- Analysis Results -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Analysis & Visualization</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-medium text-gray-900 dark:text-white mb-3">Statistical Summary</h4>
+                            <div id="excelAnalysisResults" class="space-y-3">
+                                <p class="text-gray-500 dark:text-gray-400 text-center py-4">Run analysis to see results</p>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-900 dark:text-white mb-3">Data Visualization</h4>
+                            <div class="chart-container bg-gray-50 dark:bg-gray-700 rounded border">
+                                <canvas id="excelChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents Tab -->
+            <div id="documents-content" class="tab-content">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Document Management</h2>
+                    <p class="text-gray-600 dark:text-gray-400">Upload and manage your files</p>
+                </div>
+
+                <!-- File Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-file text-blue-600 dark:text-blue-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Total</p>
+                                <p class="text-xl font-bold text-gray-900 dark:text-white" id="totalDocuments">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-file-excel text-green-600 dark:text-green-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Excel</p>
+                                <p class="text-xl font-bold text-gray-900 dark:text-white" id="excelCount">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-red-100 dark:bg-red-900 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-file-pdf text-red-600 dark:text-red-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">PDF</p>
+                                <p class="text-xl font-bold text-gray-900 dark:text-white" id="pdfCount">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-file-word text-purple-600 dark:text-purple-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Word</p>
+                                <p class="text-xl font-bold text-gray-900 dark:text-white" id="wordCount">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-orange-100 dark:bg-orange-900 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-database text-orange-600 dark:text-orange-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Access</p>
+                                <p class="text-xl font-bold text-gray-900 dark:text-white" id="accessCount">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Section -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6 mb-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Upload Documents</h3>
+                    <div 
+                        id="documentDropZone"
+                        class="file-drop-zone border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 text-center hover:border-primary transition-colors duration-200"
+                    >
+                        <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 dark:text-gray-500 mb-4"></i>
+                        <h4 class="text-lg font-medium text-gray-900 dark:text-white mb-2">Drop files here or click to browse</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Supports Excel, PDF, Word, PowerPoint, and Access files</p>
+                        <input 
+                            type="file" 
+                            id="documentInput" 
+                            class="hidden" 
+                            multiple 
+                            accept=".doc,.docx,.xls,.xlsx,.pdf,.ppt,.pptx,.accdb,.mdb"
+                        >
+                        <button 
+                            onclick="document.getElementById('documentInput').click()"
+                            class="bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-lg font-medium transition-colors duration-200"
+                        >
+                            Select Files
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Documents List -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Your Documents</h3>
+                    <div id="documentsList" class="space-y-3">
+                        <p class="text-gray-500 dark:text-gray-400 text-center py-4">No documents uploaded yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notebook Tab -->
+            <div id="notebook-content" class="tab-content">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Progress Notebook</h2>
+                    <p class="text-gray-600 dark:text-gray-400">Document your progress, insights, and important notes</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Editor -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Note Editor</h3>
+                            <div class="flex space-x-2">
+                                <button onclick="saveNote()" class="bg-accent hover:bg-green-600 text-white px-3 py-1 rounded text-sm">
+                                    <i class="fas fa-save mr-1"></i>Save
+                                </button>
+                                <button onclick="clearEditor()" class="bg-danger hover:bg-red-600 text-white px-3 py-1 rounded text-sm">
+                                    <i class="fas fa-trash mr-1"></i>Clear
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="notebookEditor" placeholder="Write your progress notes here...
+
+You can use Markdown formatting:
+# Heading
+- Bullet points
+**Bold text**
+*Italic text*
+[Links](https://example.com)
+
+Document your:
+• Project progress
+• Client feedback
+• Important insights
+• Meeting notes
+• Financial observations"
+                                  class="notebook-editor w-full px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary resize-y"></textarea>
+                    </div>
+
+                    <!-- Preview -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Live Preview</h3>
+                        <div id="notebookPreview" class="prose dark:prose-invert max-w-none p-4 bg-gray-50 dark:bg-gray-700 rounded border min-h-[400px] overflow-auto">
+                            <p class="text-gray-500 dark:text-gray-400">Your formatted notes will appear here...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Saved Notes -->
+                <div class="mt-6 bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Saved Notes</h3>
+                    <div id="savedNotes" class="space-y-3">
+                        <p class="text-gray-500 dark:text-gray-400 text-center py-4">No saved notes yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tasks & To-Do Tab -->
+            <div id="tasks-content" class="tab-content">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Tasks & To-Do Management</h2>
+                    <p class="text-gray-600 dark:text-gray-400">Organize your consulting tasks and track progress</p>
+                </div>
+
+                <!-- Add Task Form -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6 mb-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Add New Task</h3>
+                    <form id="taskForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Task Title</label>
+                            <input type="text" id="taskTitle" placeholder="Enter task description" class="w-full px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Priority</label>
+                            <select id="taskPriority" class="w-full px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white font-medium py-2 px-4 rounded-md transition-colors duration-200">
+                                <i class="fas fa-plus mr-2"></i>Add Task
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Task Lists -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Pending Tasks -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center">
+                            <i class="fas fa-clock text-warning mr-2"></i>
+                            Pending Tasks
+                            <span id="pendingCount" class="ml-2 bg-warning text-white text-xs px-2 py-1 rounded-full">0</span>
+                        </h3>
+                        <div id="pendingTasksList" class="space-y-3">
+                            <p class="text-gray-500 dark:text-gray-400 text-center py-4">No pending tasks</p>
+                        </div>
+                    </div>
+
+                    <!-- In Progress Tasks -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center">
+                            <i class="fas fa-spinner text-primary mr-2"></i>
+                            In Progress
+                            <span id="progressCount" class="ml-2 bg-primary text-white text-xs px-2 py-1 rounded-full">0</span>
+                        </h3>
+                        <div id="progressTasksList" class="space-y-3">
+                            <p class="text-gray-500 dark:text-gray-400 text-center py-4">No tasks in progress</p>
+                        </div>
+                    </div>
+
+                    <!-- Completed Tasks -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center">
+                            <i class="fas fa-check-circle text-accent mr-2"></i>
+                            Completed
+                            <span id="completedCount" class="ml-2 bg-accent text-white text-xs px-2 py-1 rounded-full">0</span>
+                        </h3>
+                        <div id="completedTasksList" class="space-y-3">
+                            <p class="text-gray-500 dark:text-gray-400 text-center py-4">No completed tasks</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reports-content" class="tab-content">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Financial Reports</h2>
+                    <p class="text-gray-600 dark:text-gray-400">Generate and export financial reports for your consulting business</p>
+                </div>
+
+                <!-- Report Controls -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6 mb-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Generate Report</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Report Type</label>
+                            <select id="reportType" class="w-full px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary">
+                                <option value="summary">Financial Summary</option>
+                                <option value="detailed">Detailed Transactions</option>
+                                <option value="monthly">Monthly Report</option>
+                                <option value="excel">Excel Analysis Report</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Period</label>
+                            <select id="reportPeriod" class="w-full px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary">
+                                <option value="this-month">This Month</option>
+                                <option value="last-month">Last Month</option>
+                                <option value="this-year">This Year</option>
+                                <option value="all-time">All Time</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="generateReport()" class="w-full bg-primary hover:bg-primary-dark text-white font-medium py-2 px-4 rounded-md transition-colors duration-200">
+                                <i class="fas fa-chart-bar mr-2"></i>Generate
+                            </button>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="exportReport()" class="w-full bg-accent hover:bg-green-600 text-white font-medium py-2 px-4 rounded-md transition-colors duration-200">
+                                <i class="fas fa-download mr-2"></i>Export
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Report Display -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Report Results</h3>
+                    <div id="reportResults">
+                        <p class="text-gray-500 dark:text-gray-400 text-center py-8">Generate a report to see results here</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg max-w-sm w-full mx-4">
+            <div class="text-center">
+                <div id="notificationIcon" class="w-12 h-12 mx-auto mb-4 rounded-full flex items-center justify-center"></div>
+                <h3 id="notificationTitle" class="text-lg font-semibold text-gray-900 dark:text-white mb-2"></h3>
+                <p id="notificationMessage" class="text-gray-600 dark:text-gray-400 mb-4"></p>
+                <button 
+                    onclick="closeNotification()"
+                    class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors"
+                >
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Application State
+        let isAuthenticated = false;
+        const CORRECT_PASSWORD = 'nmbz1998@';
+        let transactions = [];
+        let documents = [];
+        let notes = [];
+        let tasks = [];
+        let currentTab = 'dashboard';
+        
+        // Excel Analysis State
+        let excelWorkbook = null;
+        let excelData = [];
+        let excelCurrentSheet = '';
+        let excelChart = null;
+        let excelDatasets = [];
+
+        // Authentication
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('passwordInput').value;
+            
+            if (password === CORRECT_PASSWORD) {
+                isAuthenticated = true;
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                showNotification('success', 'Access Granted', 'Welcome to your Exalt Consulting Workstation!');
+                initializeApp();
+            } else {
+                showNotification('error', 'Access Denied', 'Invalid password. Please try again.');
+                document.getElementById('passwordInput').value = '';
+            }
+        });
+
+        function logout() {
+            isAuthenticated = false;
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('passwordInput').value = '';
+            showNotification('info', 'Logged Out', 'You have been safely logged out.');
+        }
+
+        // Tab Management
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('border-primary', 'text-primary');
+                button.classList.add('border-transparent', 'text-gray-600', 'dark:text-gray-400');
+            });
+
+            document.getElementById(`${tabName}-content`).classList.add('active');
+
+            const activeButton = document.getElementById(`${tabName}-tab`);
+            activeButton.classList.add('border-primary', 'text-primary');
+            activeButton.classList.remove('border-transparent', 'text-gray-600', 'dark:text-gray-400');
+
+            currentTab = tabName;
+
+            // Update charts if dashboard is active
+            if (tabName === 'dashboard') {
+                setTimeout(() => {
+                    updateDashboardCharts();
+                }, 100);
+            }
+        }
+
+        // Financial Management
+        document.getElementById('transactionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            addTransaction(
+                document.getElementById('transactionType').value,
+                parseFloat(document.getElementById('transactionAmount').value),
+                document.getElementById('transactionCategory').value,
+                document.getElementById('transactionDescription').value
+            );
+            this.reset();
+        });
+
+        document.getElementById('quickTransactionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            addTransaction(
+                document.getElementById('quickType').value,
+                parseFloat(document.getElementById('quickAmount').value),
+                'Quick Entry',
+                document.getElementById('quickDescription').value
+            );
+            this.reset();
+        });
+
+        function addTransaction(type, amount, category, description) {
+            const transaction = {
+                id: Date.now(),
+                type: type,
+                amount: amount,
+                category: category,
+                description: description,
+                date: new Date().toLocaleDateString(),
+                source: 'manual'
+            };
+
+            transactions.push(transaction);
+            updateFinancialDisplay();
+            updateDashboard();
+            showNotification('success', 'Transaction Added', 'Transaction has been recorded successfully!');
+        }
+
+        function updateFinancialDisplay() {
+            const totalRevenue = transactions
+                .filter(t => t.type === 'income')
+                .reduce((sum, t) => sum + t.amount, 0);
+            
+            const totalExpenses = transactions
+                .filter(t => t.type === 'expense')
+                .reduce((sum, t) => sum + t.amount, 0);
+
+            const netRevenue = totalRevenue - totalExpenses;
+            
+            const currentMonth = new Date().getMonth();
+            const currentYear = new Date().getFullYear();
+            const monthlyRevenue = transactions
+                .filter(t => {
+                    const transactionDate = new Date(t.date);
+                    return t.type === 'income' && 
+                           transactionDate.getMonth() === currentMonth && 
+                           transactionDate.getFullYear() === currentYear;
+                })
+                .reduce((sum, t) => sum + t.amount, 0);
+
+            document.getElementById('totalRevenue').textContent = `$${netRevenue.toFixed(2)}`;
+            document.getElementById('monthlyRevenue').textContent = `$${monthlyRevenue.toFixed(2)}`;
+
+            renderTransactions();
+        }
+
+        function renderTransactions() {
+            const transactionsList = document.getElementById('transactionsList');
+            
+            if (transactions.length === 0) {
+                transactionsList.innerHTML = '<p class="text-gray-500 dark:text-gray-400 text-center py-4">No transactions yet</p>';
+                return;
+            }
+
+            transactionsList.innerHTML = transactions.map(transaction => `
+                <div class="transaction-item flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border ${transaction.source === 'excel' ? 'border-green-200 dark:border-green-700' : ''}" data-type="${transaction.type}">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-lg flex items-center justify-center ${transaction.type === 'income' ? 'bg-green-100 dark:bg-green-900' : 'bg-red-100 dark:bg-red-900'}">
+                            <i class="fas ${transaction.type === 'income' ? 'fa-arrow-up text-green-600 dark:text-green-400' : 'fa-arrow-down text-red-600 dark:text-red-400'}"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-900 dark:text-white">${transaction.description}</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">
+                                ${transaction.category} • ${transaction.date}
+                                ${transaction.source === 'excel' ? '<span class="text-green-600 dark:text-green-400">• From Excel</span>' : ''}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <span class="text-lg font-bold ${transaction.type === 'income' ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}">
+                            ${transaction.type === 'income' ? '+' : '-'}$${transaction.amount.toFixed(2)}
+                        </span>
+                        <button onclick="deleteTransaction(${transaction.id})" class="text-gray-400 hover:text-red-500">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterTransactions(type) {
+            document.querySelectorAll('.transaction-filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-primary', 'text-white');
+                btn.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-300');
+            });
+            
+            const activeBtn = document.querySelector(`[data-filter="${type}"]`);
+            activeBtn.classList.add('active', 'bg-primary', 'text-white');
+            activeBtn.classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-300');
+
+            const transactionItems = document.querySelectorAll('.transaction-item');
+            transactionItems.forEach(item => {
+                if (type === 'all' || item.dataset.type === type) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function deleteTransaction(id) {
+            showConfirmDialog('Are you sure you want to delete this transaction?', () => {
+                transactions = transactions.filter(t => t.id !== id);
+                updateFinancialDisplay();
+                updateDashboard();
+                showNotification('success', 'Transaction Deleted', 'Transaction has been removed.');
+            });
+        }
+
+        // Excel Analysis Integration
+        const excelDropZone = document.getElementById('excelDropZone');
+        const excelInput = document.getElementById('excelInput');
+
+        excelDropZone.addEventListener('click', () => excelInput.click());
+        excelDropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            excelDropZone.classList.add('dragover');
+        });
+        excelDropZone.addEventListener('dragleave', () => {
+            excelDropZone.classList.remove('dragover');
+        });
+        excelDropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            excelDropZone.classList.remove('dragover');
+            handleExcelFile(e.dataTransfer.files[0]);
+        });
+        excelInput.addEventListener('change', (e) => {
+            handleExcelFile(e.target.files[0]);
+        });
+
+        function handleExcelFile(file) {
+            if (!file) return;
+            
+            if (!file.name.match(/\.(xlsx|xls)$/)) {
+                showNotification('error', 'Invalid File', 'Please upload an Excel file (.xlsx or .xls)');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    excelWorkbook = XLSX.read(e.target.result, { type: 'binary' });
+                    displayExcelFileInfo(file, excelWorkbook);
+                    populateExcelSheetSelector();
+                    excelDatasets.push({
+                        name: file.name,
+                        uploadDate: new Date().toLocaleDateString(),
+                        sheets: excelWorkbook.SheetNames.length
+                    });
+                    updateDashboard();
+                    showNotification('success', 'Excel File Loaded', 'Excel file has been successfully loaded for analysis!');
+                } catch (error) {
+                    showNotification('error', 'Error', 'Failed to read Excel file: ' + error.message);
+                }
+            };
+            reader.readAsBinaryString(file);
+        }
+
+        function displayExcelFileInfo(file, workbook) {
+            const fileInfo = document.getElementById('excelFileInfo');
+            const fileDetails = document.getElementById('excelFileDetails');
+            
+            fileDetails.innerHTML = `
+                <p><strong>File:</strong> ${file.name}</p>
+                <p><strong>Size:</strong> ${formatFileSize(file.size)}</p>
+                <p><strong>Sheets:</strong> ${workbook.SheetNames.length}</p>
+                <p><strong>Loaded:</strong> ${new Date().toLocaleString()}</p>
+            `;
+            
+            fileInfo.classList.remove('hidden');
+        }
+
+        function populateExcelSheetSelector() {
+            const sheetSelector = document.getElementById('sheetSelector');
+            sheetSelector.innerHTML = excelWorkbook.SheetNames.map(name => 
+                `<option value="${name}">${name}</option>`
+            ).join('');
+            
+            if (excelWorkbook.SheetNames.length > 0) {
+                sheetSelector.value = excelWorkbook.SheetNames[0];
+                loadExcelSheetData(excelWorkbook.SheetNames[0]);
+            }
+        }
+
+        document.getElementById('sheetSelector').addEventListener('change', function() {
+            if (this.value) {
+                loadExcelSheetData(this.value);
+            }
+        });
+
+        function loadExcelSheetData(sheetName) {
+            if (!excelWorkbook) return;
+            
+            const worksheet = excelWorkbook.Sheets[sheetName];
+            excelData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+            excelCurrentSheet = sheetName;
+            
+            displayExcelDataTable();
+            populateExcelColumnSelectors();
+        }
+
+        function displayExcelDataTable() {
+            const dataTable = document.getElementById('excelDataTable');
+            
+            if (excelData.length === 0) {
+                dataTable.innerHTML = '<p class="text-gray-500 dark:text-gray-400 text-center py-8">No data found in this sheet.</p>';
+                return;
+            }
+
+            let html = '<table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">';
+            
+            // Header
+            if (excelData.length > 0) {
+                html += '<thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">';
+                html += '<tr>';
+                excelData[0].forEach((header, index) => {
+                    html += `<th scope="col" class="px-6 py-3">${header || `Column ${index + 1}`}</th>`;
+                });
+                html += '</tr></thead>';
+            }
+            
+            // Body
+            html += '<tbody>';
+            excelData.slice(1, 101).forEach((row, rowIndex) => { // Show first 100 rows
+                html += `<tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 ${rowIndex % 2 === 0 ? 'bg-gray-50 dark:bg-gray-900' : ''}">`;
+                row.forEach(cell => {
+                    html += `<td class="px-6 py-4">${cell || ''}</td>`;
+                });
+                html += '</tr>';
+            });
+            html += '</tbody></table>';
+            
+            if (excelData.length > 101) {
+                html += `<p class="text-center text-gray-500 dark:text-gray-400 py-4">Showing first 100 rows of ${excelData.length - 1} total rows</p>`;
+            }
+            
+            dataTable.innerHTML = html;
+        }
+
+        function populateExcelColumnSelectors() {
+            if (excelData.length === 0) return;
+            
+            const headers = excelData[0];
+            const options = headers.map((header, index) => 
+                `<option value="${index}">${header || `Column ${index + 1}`}</option>`
+            ).join('');
+            
+            ['importAmountColumn', 'importTypeColumn', 'importDescriptionColumn'].forEach(id => {
+                const selector = document.getElementById(id);
+                selector.innerHTML = '<option value="">Select column</option>' + options;
+            });
+        }
+
+        // Excel to Financial System Integration
+        function importFromExcel() {
+            if (!excelData.length) {
+                showNotification('warning', 'No Excel Data', 'Please load an Excel file first.');
+                return;
+            }
+            switchTab('excel');
+        }
+
+        function importExcelToFinancial() {
+            const amountCol = parseInt(document.getElementById('importAmountColumn').value);
+            const typeCol = parseInt(document.getElementById('importTypeColumn').value);
+            const descCol = parseInt(document.getElementById('importDescriptionColumn').value);
+            
+            if (isNaN(amountCol)) {
+                showNotification('warning', 'Missing Amount Column', 'Please select the amount column.');
+                return;
+            }
+
+            let importedCount = 0;
+            const errors = [];
+
+            excelData.slice(1).forEach((row, index) => {
+                const amount = parseFloat(row[amountCol]);
+                if (isNaN(amount)) {
+                    errors.push(`Row ${index + 2}: Invalid amount`);
+                    return;
+                }
+
+                let type = 'income'; // default
+                if (!isNaN(typeCol) && row[typeCol]) {
+                    const typeValue = row[typeCol].toString().toLowerCase();
+                    if (typeValue.includes('expense') || typeValue.includes('cost') || typeValue.includes('payment')) {
+                        type = 'expense';
+                    }
+                }
+
+                const description = !isNaN(descCol) && row[descCol] ? row[descCol] : `Excel Import - Row ${index + 2}`;
+
+                const transaction = {
+                    id: Date.now() + Math.random(),
+                    type: type,
+                    amount: Math.abs(amount), // Ensure positive amount
+                    category: 'Excel Import',
+                    description: description,
+                    date: new Date().toLocaleDateString(),
+                    source: 'excel'
+                };
+
+                transactions.push(transaction);
+                importedCount++;
+            });
+
+            updateFinancialDisplay();
+            updateDashboard();
+
+            if (errors.length > 0) {
+                showNotification('warning', 'Import Complete with Errors', 
+                    `Imported ${importedCount} transactions. ${errors.length} errors occurred.`);
+            } else {
+                showNotification('success', 'Import Successful', 
+                    `Successfully imported ${importedCount} transactions from Excel!`);
+            }
+
+            // Switch to financial tab to see results
+            switchTab('financial');
+        }
+
+        // Excel Analysis Functions
+        function analyzeExcelData() {
+            if (!excelData.length) {
+                showNotification('warning', 'No Data', 'Please load Excel data first.');
+                return;
+            }
+
+            const headers = excelData[0];
+            const analysisResults = document.getElementById('excelAnalysisResults');
+            
+            let html = '<div class="space-y-4">';
+            html += `<div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">`;
+            html += `<h4 class="font-medium text-blue-800 dark:text-blue-200 mb-2">Dataset Overview</h4>`;
+            html += `<p class="text-sm text-blue-700 dark:text-blue-300">Rows: ${excelData.length - 1}</p>`;
+            html += `<p class="text-sm text-blue-700 dark:text-blue-300">Columns: ${headers.length}</p>`;
+            html += `<p class="text-sm text-blue-700 dark:text-blue-300">Sheet: ${excelCurrentSheet}</p>`;
+            html += `</div>`;
+            
+            // Analyze numeric columns
+            const numericColumns = [];
+            headers.forEach((header, index) => {
+                const columnData = excelData.slice(1).map(row => row[index]).filter(val => val !== undefined && val !== '');
+                const numericData = columnData.filter(val => !isNaN(parseFloat(val))).map(val => parseFloat(val));
+                
+                if (numericData.length > columnData.length * 0.7) {
+                    const stats = calculateStatistics(numericData);
+                    numericColumns.push({ header, stats });
+                }
+            });
+
+            if (numericColumns.length > 0) {
+                html += `<div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">`;
+                html += `<h4 class="font-medium text-gray-900 dark:text-white mb-2">Numeric Analysis</h4>`;
+                numericColumns.forEach(col => {
+                    html += `<div class="mb-3 p-2 bg-white dark:bg-gray-600 rounded">`;
+                    html += `<h5 class="font-medium text-gray-900 dark:text-white">${col.header}</h5>`;
+                    html += `<p class="text-sm text-gray-600 dark:text-gray-400">Mean: ${col.stats.mean.toFixed(2)}</p>`;
+                    html += `<p class="text-sm text-gray-600 dark:text-gray-400">Range: ${col.stats.min.toFixed(2)} - ${col.stats.max.toFixed(2)}</p>`;
+                    html += `</div>`;
+                });
+                html += `</div>`;
+
+                // Create a simple chart for the first numeric column
+                if (numericColumns.length > 0) {
+                    createExcelChart(numericColumns[0]);
+                }
+            }
+            
+            html += '</div>';
+            analysisResults.innerHTML = html;
+            
+            showNotification('success', 'Analysis Complete', 'Excel data analysis has been completed!');
+        }
+
+        function createExcelChart(columnData) {
+            if (excelChart) {
+                excelChart.destroy();
+            }
+            
+            const ctx = document.getElementById('excelChart').getContext('2d');
+            const data = excelData.slice(1, 21).map(row => parseFloat(row[excelData[0].indexOf(columnData.header)])).filter(val => !isNaN(val));
+            
+            excelChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.map((_, index) => `Row ${index + 1}`),
+                    datasets: [{
+                        label: columnData.header,
+                        data: data,
+                        backgroundColor: '#5D5CDE',
+                        borderColor: '#4B4BC8',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: `${columnData.header} - First 20 Rows`
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        function calculateStatistics(data) {
+            if (data.length === 0) return {};
+            
+            const sorted = [...data].sort((a, b) => a - b);
+            const sum = data.reduce((a, b) => a + b, 0);
+            const mean = sum / data.length;
+            
+            return {
+                count: data.length,
+                sum: sum,
+                mean: mean,
+                median: sorted.length % 2 === 0 ? (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2 : sorted[Math.floor(sorted.length / 2)],
+                min: Math.min(...data),
+                max: Math.max(...data)
+            };
+        }
+
+        function exportExcelData(format) {
+            if (!excelData.length) {
+                showNotification('warning', 'No Data', 'Please load Excel data first.');
+                return;
+            }
+            
+            if (format === 'csv') {
+                const csv = excelData.map(row => row.map(cell => `"${cell || ''}"`).join(',')).join('\n');
+                downloadFile(csv, `${excelCurrentSheet}_analysis.csv`, 'text/csv');
+                showNotification('success', 'Data Exported', 'Excel data has been exported as CSV.');
+            }
+        }
+
+        // Document Management
+        const documentDropZone = document.getElementById('documentDropZone');
+        const documentInput = document.getElementById('documentInput');
+
+        documentDropZone.addEventListener('click', () => documentInput.click());
+        documentDropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            documentDropZone.classList.add('dragover');
+        });
+        documentDropZone.addEventListener('dragleave', () => {
+            documentDropZone.classList.remove('dragover');
+        });
+        documentDropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            documentDropZone.classList.remove('dragover');
+            handleDocuments(e.dataTransfer.files);
+        });
+        documentInput.addEventListener('change', (e) => {
+            handleDocuments(e.target.files);
+        });
+
+        function handleDocuments(fileList) {
+            for (let file of fileList) {
+                if (isValidDocument(file)) {
+                    addDocument(file);
+                } else {
+                    showNotification('error', 'Invalid File', `${file.name} is not a supported file type.`);
+                }
+            }
+            updateDocumentDisplay();
+        }
+
+        function isValidDocument(file) {
+            const validExtensions = ['.doc', '.docx', '.xls', '.xlsx', '.pdf', '.ppt', '.pptx', '.accdb', '.mdb'];
+            return validExtensions.some(ext => file.name.toLowerCase().endsWith(ext));
+        }
+
+        function addDocument(file) {
+            const document = {
+                id: Date.now() + Math.random(),
+                name: file.name,
+                size: file.size,
+                type: getDocumentType(file.name),
+                uploadDate: new Date().toLocaleDateString(),
+                file: file
+            };
+            documents.push(document);
+            showNotification('success', 'Document Uploaded', `${file.name} has been added successfully.`);
+        }
+
+        function getDocumentType(filename) {
+            const ext = filename.toLowerCase().split('.').pop();
+            if (['doc', 'docx'].includes(ext)) return 'word';
+            if (['xls', 'xlsx'].includes(ext)) return 'excel';
+            if (ext === 'pdf') return 'pdf';
+            if (['ppt', 'pptx'].includes(ext)) return 'powerpoint';
+            if (['accdb', 'mdb'].includes(ext)) return 'access';
+            return 'other';
+        }
+
+        function updateDocumentDisplay() {
+            const stats = {
+                total: documents.length,
+                excel: documents.filter(d => d.type === 'excel').length,
+                pdf: documents.filter(d => d.type === 'pdf').length,
+                word: documents.filter(d => d.type === 'word').length,
+                access: documents.filter(d => d.type === 'access').length
+            };
+
+            document.getElementById('totalDocuments').textContent = stats.total;
+            document.getElementById('excelCount').textContent = stats.excel;
+            document.getElementById('pdfCount').textContent = stats.pdf;
+            document.getElementById('wordCount').textContent = stats.word;
+            document.getElementById('accessCount').textContent = stats.access;
+
+            renderDocuments();
+        }
+
+        function renderDocuments() {
+            const documentsList = document.getElementById('documentsList');
+            
+            if (documents.length === 0) {
+                documentsList.innerHTML = '<p class="text-gray-500 dark:text-gray-400 text-center py-4">No documents uploaded yet</p>';
+                return;
+            }
+
+            documentsList.innerHTML = documents.map(doc => `
+                <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-lg flex items-center justify-center ${getDocumentBackgroundColor(doc.type)}">
+                            <i class="fas ${getDocumentIcon(doc.type)}"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-900 dark:text-white">${doc.name}</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">${formatFileSize(doc.size)} • ${doc.uploadDate}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        ${doc.type === 'excel' ? `
+                        <button onclick="analyzeDocument(${doc.id})" class="text-green-500 hover:text-green-700" title="Analyze in Excel Tab">
+                            <i class="fas fa-chart-bar"></i>
+                        </button>
+                        ` : ''}
+                        <button onclick="downloadDocument(${doc.id})" class="text-gray-400 hover:text-primary">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button onclick="deleteDocument(${doc.id})" class="text-gray-400 hover:text-red-500">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function analyzeDocument(id) {
+            const doc = documents.find(d => d.id === id);
+            if (doc && doc.type === 'excel') {
+                // Load the Excel file for analysis
+                handleExcelFile(doc.file);
+                switchTab('excel');
+                showNotification('info', 'Excel File Loaded', `${doc.name} has been loaded for analysis.`);
+            }
+        }
+
+        function getDocumentIcon(type) {
+            const icons = {
+                'word': 'fa-file-word text-blue-600 dark:text-blue-400',
+                'excel': 'fa-file-excel text-green-600 dark:text-green-400',
+                'pdf': 'fa-file-pdf text-red-600 dark:text-red-400',
+                'powerpoint': 'fa-file-powerpoint text-orange-600 dark:text-orange-400',
+                'access': 'fa-database text-purple-600 dark:text-purple-400'
+            };
+            return icons[type] || 'fa-file text-gray-600 dark:text-gray-400';
+        }
+
+        function getDocumentBackgroundColor(type) {
+            const colors = {
+                'word': 'bg-blue-100 dark:bg-blue-900',
+                'excel': 'bg-green-100 dark:bg-green-900',
+                'pdf': 'bg-red-100 dark:bg-red-900',
+                'powerpoint': 'bg-orange-100 dark:bg-orange-900',
+                'access': 'bg-purple-100 dark:bg-purple-900'
+            };
+            return colors[type] || 'bg-gray-100 dark:bg-gray-900';
+        }
+
+        function downloadDocument(id) {
+            const doc = documents.find(d => d.id === id);
+            if (doc) {
+                const url = URL.createObjectURL(doc.file);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = doc.name;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showNotification('success', 'Download Started', `${doc.name} is being downloaded.`);
+            }
+        }
+
+        function deleteDocument(id) {
+            showConfirmDialog('Are you sure you want to delete this document?', () => {
+                documents = documents.filter(d => d.id !== id);
+                updateDocumentDisplay();
+                showNotification('success', 'Document Deleted', 'Document has been removed.');
+            });
+        }
+
+        // Notebook Management
+        const notebookEditor = document.getElementById('notebookEditor');
+        const notebookPreview = document.getElementById('notebookPreview');
+
+        notebookEditor.addEventListener('input', function() {
+            const markdown = this.value;
+            if (markdown.trim()) {
+                notebookPreview.innerHTML = marked.parse(markdown);
+            } else {
+                notebookPreview.innerHTML = '<p class="text-gray-500 dark:text-gray-400">Your formatted notes will appear here...</p>';
+            }
+        });
+
+        function saveNote() {
+            const content = notebookEditor.value.trim();
+            if (!content) {
+                showNotification('warning', 'No Content', 'Please write something before saving.');
+                return;
+            }
+
+            const note = {
+                id: Date.now(),
+                title: content.split('\n')[0].substring(0, 50) + (content.length > 50 ? '...' : ''),
+                content: content,
+                timestamp: new Date().toLocaleString()
+            };
+
+            notes.push(note);
+            updateSavedNotes();
+            showNotification('success', 'Note Saved', 'Your note has been saved successfully!');
+        }
+
+        function clearEditor() {
+            showConfirmDialog('Are you sure you want to clear the editor?', () => {
+                notebookEditor.value = '';
+                notebookPreview.innerHTML = '<p class="text-gray-500 dark:text-gray-400">Your formatted notes will appear here...</p>';
+            });
+        }
+
+        function updateSavedNotes() {
+            const savedNotesDiv = document.getElementById('savedNotes');
+            
+            if (notes.length === 0) {
+                savedNotesDiv.innerHTML = '<p class="text-gray-500 dark:text-gray-400 text-center py-4">No saved notes yet</p>';
+                return;
+            }
+
+            savedNotesDiv.innerHTML = notes.map(note => `
+                <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border">
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <h4 class="font-medium text-gray-900 dark:text-white">${note.title}</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">${note.timestamp}</p>
+                        </div>
+                        <div class="flex space-x-2 ml-4">
+                            <button onclick="loadNote(${note.id})" class="text-blue-500 hover:text-blue-700" title="Load">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="deleteNote(${note.id})" class="text-red-500 hover:text-red-700" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadNote(noteId) {
+            const note = notes.find(n => n.id === noteId);
+            if (note) {
+                notebookEditor.value = note.content;
+                notebookPreview.innerHTML = marked.parse(note.content);
+                switchTab('notebook');
+            }
+        }
+
+        function deleteNote(noteId) {
+            showConfirmDialog('Are you sure you want to delete this note?', () => {
+                notes = notes.filter(n => n.id !== noteId);
+                updateSavedNotes();
+                showNotification('success', 'Note Deleted', 'Note has been removed.');
+            });
+        }
+
+        // Task Management
+        document.getElementById('taskForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const task = {
+                id: Date.now(),
+                title: document.getElementById('taskTitle').value,
+                priority: document.getElementById('taskPriority').value,
+                status: 'pending',
+                createdDate: new Date().toLocaleDateString()
+            };
+
+            tasks.push(task);
+            updateTaskDisplay();
+            this.reset();
+            showNotification('success', 'Task Added', 'Task has been added to your list!');
+        });
+
+        function updateTaskDisplay() {
+            const pendingTasks = tasks.filter(t => t.status === 'pending');
+            const progressTasks = tasks.filter(t => t.status === 'progress');
+            const completedTasks = tasks.filter(t => t.status === 'completed');
+
+            document.getElementById('pendingCount').textContent = pendingTasks.length;
+            document.getElementById('progressCount').textContent = progressTasks.length;
+            document.getElementById('completedCount').textContent = completedTasks.length;
+
+            renderTaskList('pendingTasksList', pendingTasks);
+            renderTaskList('progressTasksList', progressTasks);
+            renderTaskList('completedTasksList', completedTasks);
+
+            updateDashboard();
+        }
+
+        function renderTaskList(containerId, taskList) {
+            const container = document.getElementById(containerId);
+            
+            if (taskList.length === 0) {
+                const emptyMessages = {
+                    'pendingTasksList': 'No pending tasks',
+                    'progressTasksList': 'No tasks in progress',
+                    'completedTasksList': 'No completed tasks'
+                };
+                container.innerHTML = `<p class="text-gray-500 dark:text-gray-400 text-center py-4">${emptyMessages[containerId]}</p>`;
+                return;
+            }
+
+            container.innerHTML = taskList.map(task => `
+                <div class="task-item p-3 bg-gray-50 dark:bg-gray-700 rounded border ${task.status === 'completed' ? 'completed' : ''}">
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <h4 class="font-medium text-gray-900 dark:text-white ${task.status === 'completed' ? 'line-through' : ''}">${task.title}</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">
+                                <span class="priority-${task.priority} px-2 py-1 rounded text-xs font-medium ${getPriorityColor(task.priority)}">${task.priority.toUpperCase()}</span>
+                                • ${task.createdDate}
+                            </p>
+                        </div>
+                        <div class="flex space-x-1 ml-2">
+                            ${task.status !== 'completed' ? `
+                                <button onclick="updateTaskStatus(${task.id}, '${task.status === 'pending' ? 'progress' : 'completed'}')" 
+                                        class="text-xs px-2 py-1 rounded ${task.status === 'pending' ? 'bg-primary text-white' : 'bg-accent text-white'}">
+                                    ${task.status === 'pending' ? 'Start' : 'Complete'}
+                                </button>
+                            ` : ''}
+                            <button onclick="deleteTask(${task.id})" class="text-xs px-2 py-1 rounded bg-red-500 text-white">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getPriorityColor(priority) {
+            const colors = {
+                'low': 'bg-gray-200 text-gray-800 dark:bg-gray-600 dark:text-gray-200',
+                'medium': 'bg-blue-200 text-blue-800 dark:bg-blue-600 dark:text-blue-200',
+                'high': 'bg-yellow-200 text-yellow-800 dark:bg-yellow-600 dark:text-yellow-200',
+                'urgent': 'bg-red-200 text-red-800 dark:bg-red-600 dark:text-red-200'
+            };
+            return colors[priority] || colors['medium'];
+        }
+
+        function updateTaskStatus(taskId, newStatus) {
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                task.status = newStatus;
+                updateTaskDisplay();
+                
+                const statusMessages = {
+                    'progress': 'Task moved to In Progress',
+                    'completed': 'Task marked as Completed'
+                };
+                showNotification('success', 'Task Updated', statusMessages[newStatus]);
+            }
+        }
+
+        function deleteTask(taskId) {
+            showConfirmDialog('Are you sure you want to delete this task?', () => {
+                tasks = tasks.filter(t => t.id !== taskId);
+                updateTaskDisplay();
+                showNotification('success', 'Task Deleted', 'Task has been removed.');
+            });
+        }
+
+        // Dashboard Updates
+        function updateDashboard() {
+            // Update Excel datasets count
+            document.getElementById('excelDatasets').textContent = excelDatasets.length;
+
+            // Update pending tasks
+            const pendingTasksCount = tasks.filter(t => t.status === 'pending').length;
+            document.getElementById('pendingTasks').textContent = pendingTasksCount;
+
+            // Update recent activities
+            updateDashboardActivities();
+        }
+
+        function updateDashboardActivities() {
+            const activities = [];
+            
+            // Add recent transactions
+            const recentTransactions = transactions.slice(-2).reverse();
+            recentTransactions.forEach(t => {
+                activities.push({
+                    type: 'transaction',
+                    text: `${t.type === 'income' ? 'Received' : 'Paid'} $${t.amount.toFixed(2)} - ${t.description}`,
+                    time: t.date,
+                    icon: t.type === 'income' ? 'fa-arrow-up text-green-500' : 'fa-arrow-down text-red-500'
+                });
+            });
+
+            // Add recent Excel imports
+            const recentExcel = excelDatasets.slice(-1);
+            recentExcel.forEach(e => {
+                activities.push({
+                    type: 'excel',
+                    text: `Loaded Excel file: ${e.name}`,
+                    time: e.uploadDate,
+                    icon: 'fa-file-excel text-green-500'
+                });
+            });
+
+            // Add recent tasks
+            const recentTasks = tasks.slice(-1);
+            recentTasks.forEach(t => {
+                activities.push({
+                    type: 'task',
+                    text: `Created task: ${t.title}`,
+                    time: t.createdDate,
+                    icon: 'fa-tasks text-blue-500'
+                });
+            });
+
+            const activitiesDiv = document.getElementById('dashboardActivities');
+            
+            if (activities.length === 0) {
+                activitiesDiv.innerHTML = '<p class="text-gray-500 dark:text-gray-400 text-center py-4 text-sm">No recent activities</p>';
+                return;
+            }
+
+            activitiesDiv.innerHTML = activities.slice(0, 3).map(activity => `
+                <div class="flex items-start space-x-2 text-sm">
+                    <i class="fas ${activity.icon} mt-1"></i>
+                    <div class="flex-1">
+                        <p class="text-gray-900 dark:text-white">${activity.text}</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">${activity.time}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Dashboard Charts
+        function updateDashboardCharts() {
+            // Revenue Chart
+            const revenueCtx = document.getElementById('dashboardRevenueChart');
+            if (revenueCtx) {
+                const monthlyData = getMonthlyData();
+                new Chart(revenueCtx, {
+                    type: 'line',
+                    data: {
+                        labels: monthlyData.labels,
+                        datasets: [{
+                            label: 'Revenue',
+                            data: monthlyData.revenue,
+                            borderColor: '#5D5CDE',
+                            backgroundColor: 'rgba(93, 92, 222, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Expense Chart
+            const expenseCtx = document.getElementById('dashboardExpenseChart');
+            if (expenseCtx) {
+                const expenseData = getExpenseCategories();
+                new Chart(expenseCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: expenseData.labels,
+                        datasets: [{
+                            data: expenseData.values,
+                            backgroundColor: ['#EF4444', '#F59E0B', '#10B981', '#3B82F6', '#8B5CF6']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        function getMonthlyData() {
+            // Generate sample monthly data based on transactions
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+            const revenue = [0, 0, 0, 0, 0, 0];
+            
+            // Add actual transaction data to current month
+            const currentMonth = new Date().getMonth();
+            const monthlyRevenue = transactions
+                .filter(t => t.type === 'income')
+                .reduce((sum, t) => sum + t.amount, 0);
+            
+            if (currentMonth < 6) {
+                revenue[currentMonth] = monthlyRevenue;
+            }
+            
+            return { labels: months, revenue: revenue };
+        }
+
+        function getExpenseCategories() {
+            const categories = {};
+            transactions.filter(t => t.type === 'expense').forEach(t => {
+                categories[t.category] = (categories[t.category] || 0) + t.amount;
+            });
+            
+            if (Object.keys(categories).length === 0) {
+                return { labels: ['No Expenses'], values: [1] };
+            }
+            
+            return {
+                labels: Object.keys(categories),
+                values: Object.values(categories)
+            };
+        }
+
+        // Reports
+        function generateReport() {
+            const reportType = document.getElementById('reportType').value;
+            const reportPeriod = document.getElementById('reportPeriod').value;
+            
+            let reportData = {
+                type: reportType,
+                period: reportPeriod,
+                generatedDate: new Date().toLocaleDateString(),
+                transactions: transactions,
+                excelDatasets: excelDatasets,
+                summary: calculateFinancialSummary()
+            };
+
+            displayReport(reportData);
+            showNotification('success', 'Report Generated', 'Your report has been generated successfully!');
+        }
+
+        function calculateFinancialSummary() {
+            const income = transactions.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0);
+            const expenses = transactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0);
+            const excelImports = transactions.filter(t => t.source === 'excel').length;
+            
+            return {
+                totalIncome: income,
+                totalExpenses: expenses,
+                netIncome: income - expenses,
+                transactionCount: transactions.length,
+                excelImports: excelImports
+            };
+        }
+
+        function displayReport(reportData) {
+            const reportResults = document.getElementById('reportResults');
+            
+            let html = `
+                <div class="space-y-6">
+                    <div class="border-b border-gray-200 dark:border-gray-700 pb-4">
+                        <h4 class="text-lg font-semibold text-gray-900 dark:text-white">Exalt Consulting - ${reportData.type === 'excel' ? 'Excel Analysis' : 'Financial'} Report</h4>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Generated on ${reportData.generatedDate} • Period: ${reportData.period}</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded">
+                            <h5 class="font-medium text-green-800 dark:text-green-200">Total Income</h5>
+                            <p class="text-2xl font-bold text-green-600 dark:text-green-400">$${reportData.summary.totalIncome.toFixed(2)}</p>
+                        </div>
+                        <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded">
+                            <h5 class="font-medium text-red-800 dark:text-red-200">Total Expenses</h5>
+                            <p class="text-2xl font-bold text-red-600 dark:text-red-400">$${reportData.summary.totalExpenses.toFixed(2)}</p>
+                        </div>
+                        <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded">
+                            <h5 class="font-medium text-blue-800 dark:text-blue-200">Net Income</h5>
+                            <p class="text-2xl font-bold text-blue-600 dark:text-blue-400">$${reportData.summary.netIncome.toFixed(2)}</p>
+                        </div>
+                        <div class="bg-purple-50 dark:bg-purple-900/20 p-4 rounded">
+                            <h5 class="font-medium text-purple-800 dark:text-purple-200">Excel Imports</h5>
+                            <p class="text-2xl font-bold text-purple-600 dark:text-purple-400">${reportData.summary.excelImports}</p>
+                        </div>
+                    </div>
+            `;
+
+            if (reportData.type === 'excel') {
+                html += `
+                    <div>
+                        <h5 class="font-medium text-gray-900 dark:text-white mb-3">Excel Analysis Summary</h5>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded">
+                            <p class="text-sm text-gray-700 dark:text-gray-300">• Total Excel datasets processed: ${reportData.excelDatasets.length}</p>
+                            <p class="text-sm text-gray-700 dark:text-gray-300">• Transactions imported from Excel: ${reportData.summary.excelImports}</p>
+                            <p class="text-sm text-gray-700 dark:text-gray-300">• Integration with financial system: Active</p>
+                            <p class="text-sm text-gray-700 dark:text-gray-300">• Data analysis capabilities: Statistical analysis, visualization, export</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            html += `
+                    <div>
+                        <h5 class="font-medium text-gray-900 dark:text-white mb-3">Recent Transactions</h5>
+                        <div class="space-y-2">
+                            ${reportData.transactions.slice(-5).map(t => `
+                                <div class="flex justify-between items-center p-2 bg-gray-50 dark:bg-gray-700 rounded">
+                                    <span class="text-sm text-gray-900 dark:text-white">${t.description} ${t.source === 'excel' ? '(Excel)' : ''}</span>
+                                    <span class="text-sm font-medium ${t.type === 'income' ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}">
+                                        ${t.type === 'income' ? '+' : '-'}$${t.amount.toFixed(2)}
+                                    </span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            reportResults.innerHTML = html;
+        }
+
+        function exportReport() {
+            const reportContent = document.getElementById('reportResults').innerHTML;
+            if (!reportContent || reportContent.includes('Generate a report')) {
+                showNotification('warning', 'No Report', 'Please generate a report first.');
+                return;
+            }
+            
+            const fullHtml = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Exalt Consulting - Business Report</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 40px; }
+                        h4 { color: #5D5CDE; }
+                        h5 { color: #333; border-bottom: 2px solid #5D5CDE; padding-bottom: 5px; }
+                    </style>
+                </head>
+                <body>
+                    ${reportContent}
+                </body>
+                </html>
+            `;
+            
+            downloadFile(fullHtml, 'exalt_consulting_integrated_report.html', 'text/html');
+            showNotification('success', 'Report Exported', 'Report has been exported as HTML file.');
+        }
+
+        // Utility Functions
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function downloadFile(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        function showNotification(type, title, message) {
+            const modal = document.getElementById('notificationModal');
+            const icon = document.getElementById('notificationIcon');
+            const titleEl = document.getElementById('notificationTitle');
+            const messageEl = document.getElementById('notificationMessage');
+
+            const iconConfig = {
+                'success': { class: 'bg-green-100 dark:bg-green-900', icon: 'fa-check text-green-600 dark:text-green-400' },
+                'error': { class: 'bg-red-100 dark:bg-red-900', icon: 'fa-times text-red-600 dark:text-red-400' },
+                'warning': { class: 'bg-yellow-100 dark:bg-yellow-900', icon: 'fa-exclamation-triangle text-yellow-600 dark:text-yellow-400' },
+                'info': { class: 'bg-blue-100 dark:bg-blue-900', icon: 'fa-info text-blue-600 dark:text-blue-400' }
+            };
+
+            const config = iconConfig[type] || iconConfig['info'];
+            icon.className = `w-12 h-12 mx-auto mb-4 rounded-full flex items-center justify-center ${config.class}`;
+            icon.innerHTML = `<i class="fas ${config.icon} text-xl"></i>`;
+
+            titleEl.textContent = title;
+            messageEl.textContent = message;
+            modal.classList.remove('hidden');
+        }
+
+        function closeNotification() {
+            document.getElementById('notificationModal').classList.add('hidden');
+        }
+
+        function showConfirmDialog(message, onConfirm) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg max-w-sm w-full mx-4">
+                    <div class="text-center">
+                        <div class="w-12 h-12 mx-auto mb-4 rounded-full flex items-center justify-center bg-yellow-100 dark:bg-yellow-900">
+                            <i class="fas fa-exclamation-triangle text-yellow-600 dark:text-yellow-400 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Confirm Action</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6">${message}</p>
+                        <div class="flex justify-center space-x-3">
+                            <button 
+                                onclick="this.closest('.fixed').remove()"
+                                class="px-4 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+                            >
+                                Cancel
+                            </button>
+                            <button 
+                                onclick="this.closest('.fixed').remove(); (${onConfirm.toString()})()"
+                                class="px-4 py-2 bg-red-500 text-white hover:bg-red-600 rounded-lg transition-colors"
+                            >
+                                Confirm
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Initialize Application
+        function initializeApp() {
+            updateFinancialDisplay();
+            updateDocumentDisplay();
+            updateSavedNotes();
+            updateTaskDisplay();
+            updateDashboard();
+            setTimeout(() => {
+                updateDashboardCharts();
+            }, 500);
+        }
+    </script>
+</body>
+</html>
